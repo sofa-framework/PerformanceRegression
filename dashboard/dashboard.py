@@ -49,11 +49,11 @@ g_commitInfoCache = 50
 
 # Github handler
 GithubToken = os.environ.get('RO_GITHUB_TOKEN')
-if(GithubToken is None):
-    print("ERROR : Please provide a read only github token through the environment variable RO_GITHUB_TOKEN")
-    exit(1)
-auth = Auth.Token(GithubToken)
-git = Github(auth=auth)
+if(not GithubToken): # Unset, or empty when forwarded by docker-compose
+    print("WARNING : RO_GITHUB_TOKEN is not set, using anonymous GitHub access (limited to 60 requests per hour)")
+    git = Github()
+else:
+    git = Github(auth=Auth.Token(GithubToken))
 sofaRepo = git.get_repo("sofa-framework/sofa")
 
 ### CSS styles
@@ -200,6 +200,22 @@ tab_hard_info = dbc.Card(
 logo_base64 = base64.b64encode(open(os.path.join(scriptPath,"SOFA_S_carre_bordure.png"), 'rb').read()).decode('ascii')
 
 
+# Warning displayed on top of the page when no github token is provided
+missing_token_warning = []
+if(not GithubToken):
+    missing_token_warning = [
+        dbc.Alert([
+            html.H5("GitHub token missing", className="alert-heading"),
+            html.P(["The environment variable ", html.B("RO_GITHUB_TOKEN"), " is not set. "
+                    "The graphs are fully functional, but the commit and hardware information might not be displayed "
+                    "when clicking on a point, because GitHub limits anonymous requests."]),
+            html.P("To fix this, restart the dashboard with a read-only GitHub token in this variable.", className="mb-0"),
+        ],
+            id='missing-token-warning',
+            color="warning")
+    ]
+
+
 # App layout
 app.layout = dbc.Container([
 
@@ -208,6 +224,7 @@ app.layout = dbc.Container([
         html.Div(html.B('SOFA Performance testing dashboard'), className="text-primary text-bold text-center fs-1",style=TITLE_STYLE)
     ]),
     html.Hr(),
+    *missing_token_warning,
     dbc.Row([
         dbc.Col([
             dbc.Label("Commit type"),
