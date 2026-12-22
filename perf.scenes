@@ -31,3 +31,11 @@ examples/Component/SolidMechanics/FEM/FastTetrahedralCorotationalForceField.scn 
 examples/Component/SolidMechanics/FEM/HexahedronFEMForceField.scn 1 200 5
 examples/Component/SolidMechanics/FEM/TetrahedronFEMForceField.scn 1 200 5
 examples/Benchmark/Performance/TorusFall.scn 1 200 5
+examples/Demos/TwistedBar.scn 1 200 5
+examples/Component/Diffusion/DiffusionFEMForceField.scn 1 200 5
+examples/Validation/beam_extension_compression/hexahedron/corotational/sequential/assembled/CorotationalFEMForceField.scn 1 200 5
+examples/Validation/beam_extension_compression/hexahedron/corotational/sequential/matrixfree/CorotationalFEMForceField.scn 1 200 5
+examples/Validation/cantilever_beam/quadratic_hexahedron/corotational/sequential/assembled/CorotationalFEMForceField.scn 1 200 5
+examples/Validation/cantilever_beam/quadratic_hexahedron/corotational/sequential/matrixfree/CorotationalFEMForceField.scn 1 200 5
+examples/Validation/cantilever_beam/hexahedron/svk/sequential/assembled/HyperelasticityFEMForceField.scn 1 200 5
+examples/Validation/cantilever_beam/hexahedron/svk/sequential/matrixfree/HyperelasticityFEMForceField.scn 1 200 5
